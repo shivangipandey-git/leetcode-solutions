@@ -10,7 +10,7 @@ class Solution:
                 check[s[right]] = 1
             value = max(check.values())
             while ((right-left+1)-value) > k:
-                check[s[left]] -+ 1
+                check[s[left]] -= 1
                 left += 1
             best = max(best, (right-left+1))
         return best
