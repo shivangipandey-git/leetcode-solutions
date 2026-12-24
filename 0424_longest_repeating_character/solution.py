@@ -1,19 +1,16 @@
 class Solution:
     def characterReplacement(self, s: str, k: int) -> int:
+        check = {}
+        best = 0
         left = 0
-        max_freq = 0
-        best = []
-        count = [0]*26
         for right in range (len(s)):
-            ch = s[right]
-            length = right - left + 1
-            count[ord(ch) - ord('A')] += 1
-            max_freq = max(max_freq, count[ord(ch) - ord('A')])
-            
-            if length - max_freq <= k:
-                best.append(length)
-                
+            if s[right] in check:
+                check[s[right]] += 1
             else:
-                count[ord(s[left]) - ord('A')] -= 1
+                check[s[right]] = 1
+            value = max(check.values())
+            while ((right-left+1)-value) > k:
+                check[s[left]] -+ 1
                 left += 1
-        return max(best)
+            best = max(best, (right-left+1))
+        return best
